@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>JHCSC‑CMSE LAKEWOOD STUDENT ACADEMIC HUB</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <nav class="nav" aria-label="Primary">
+    <div class="brand">
+      <div class="brand-logo">JHCSC-CMSE</div>
+      <div>JHCSC‑CMSE LAKEWOOD STUDENT ACADEMIC HUB</div>
+    </div>
+    <div class="nav-links" role="tablist">
+      <button class="active" data-section="home" role="tab" aria-controls="home">Home</button>
+      <button data-section="resources" role="tab" aria-controls="resources">Resources</button>
+      <button data-section="leaderboard" role="tab" aria-controls="leaderboard">Leaderboard</button>
+      <button data-section="forum" role="tab" aria-controls="forum">Forum</button>
+      <button data-section="tutoring" role="tab" aria-controls="tutoring">Tutoring</button>
+      <button data-section="dashboard" role="tab" aria-controls="dashboard">Dashboard</button>
+    </div>
+    <div class="nav-actions">
+      <button class="btn secondary" id="authBtn" title="Login or Register">Login / Register</button>
+      <button class="btn secondary hidden" id="logoutBtn" title="Logout">Logout</button>
+    </div>
+  </nav>
+
+  <!-- Guest Banner -->
+  <div id="guestBanner" class="guest-banner hidden">
+    You are viewing as <strong>Guest</strong> — login for full access.
+  </div>
+
+  <!-- Main container -->
+  <main class="container" id="appRoot">
+    <!-- Home -->
+    <section id="home">
+      <div class="grid two">
+        <div class="card">
+          <div class="card-title">Top contributors</div>
+          <div id="topContributors" class="grid"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Badges showcase</div>
+          <div class="grid three">
+            <div class="badge">📘 First Upload</div>
+            <div class="badge">⭐ Helpful Reviewer</div>
+            <div class="badge">🎓 Tutor Hero</div>
+            <div class="badge">🔍 Explorer</div>
+            <div class="badge">🏆 Top Contributor</div>
+            <div class="badge">🤝 Community Builder</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <div class="section-title">Quick filters</div>
+        <div class="section-sub">Browse resources by program, year, and category.</div>
+        <div class="grid three">
+          <select id="filterProgram">
+            <option value="">All Programs</option>
+            <option value="Education">Education</option>
+            <option value="IT">IT</option>
+            <option value="Criminology">Criminology</option>
+            <option value="Agriculture">Agriculture</option>
+            <option value="Others">Others</option>
+          </select>
+          <select id="filterYear">
+            <option value="">All Years</option>
+            <option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option>
+          </select>
+          <select id="filterCategory">
+            <option value="">All Categories</option>
+            <option>Reviewer</option><option>Notes</option><option>Assignment</option><option>Thesis</option>
+          </select>
+        </div>
+        <div style="margin-top:10px"><button class="btn" id="goResources">Go to resources</button></div>
+      </div>
+    </section>
+
+    <!-- Resources -->
+    <section id="resources" class="hidden">
+      <div class="card">
+        <div class="section-title">Resource library</div>
+        <div class="section-sub">Find and share materials with your peers.</div>
+
+        <div id="resourceList" class="grid"></div>
+
+        <div style="margin-top:10px; display:flex; gap:10px">
+          <button class="btn" id="uploadResourceBtn">Upload resource</button>
+          <button class="btn secondary" id="uploadAnonBtn">Upload anonymously</button>
+        </div>
+        <div class="muted" style="margin-top:8px">Tip: You need to be logged in to upload.</div>
+      </div>
+    </section>
+
+    <!-- Leaderboard -->
+    <section id="leaderboard" class="hidden">
+      <div class="card">
+        <div class="section-title">Campus leaderboard</div>
+        <div class="section-sub">Celebrate contributions across programs.</div>
+        <div id="leaderboardList" class="grid"></div>
+      </div>
+    </section>
+
+    <!-- Forum -->
+    <section id="forum" class="hidden">
+      <div class="card">
+        <div class="section-title">Forum</div>
+        <div class="section-sub">Browse discussions. Start a new thread when logged in.</div>
+
+        <div id="threadList"></div>
+
+        <div style="margin-top:12px; display:flex; gap:8px">
+          <button class="btn" id="newThreadBtn">New thread</button>
+          <button class="btn secondary" id="reportContentBtn">Report content</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tutoring -->
+    <section id="tutoring" class="hidden">
+      <div class="card">
+        <div class="section-title">Peer tutoring</div>
+        <div class="section-sub">Book sessions and build skills together. Booking requires login.</div>
+
+        <div id="tutorList" class="grid two"></div>
+
+        <div style="margin-top:12px; display:flex; gap:8px">
+          <button class="btn" id="offerTutoringBtn">Offer tutoring</button>
+          <button class="btn secondary" id="viewTutoringHistoryBtn">View history</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dashboard -->
+    <section id="dashboard" class="hidden">
+      <div class="grid two">
+        <div class="card">
+          <div class="section-title">Profile</div>
+          <div style="display:flex; align-items:center; gap:12px">
+            <div id="profileAvatar" class="avatar program-others">LC</div>
+            <div>
+              <div id="profileName"><strong>Guest</strong></div>
+              <div id="profileMeta" class="muted">Public viewer</div>
+              <div id="profileBadges" style="margin-top:6px; display:flex; gap:6px; flex-wrap:wrap"></div>
+            </div>
+          </div>
+          <div style="margin-top:12px" class="muted" id="profileRankPoints">Leaderboard rank: — • Points: 0</div>
+        </div>
+
+        <div class="card">
+          <div class="section-title">Tutoring sessions</div>
+          <div id="tutoringSessions"></div>
+        </div>
+
+        <div class="card">
+          <div class="section-title">Uploads</div>
+          <div id="uploadHistory"></div>
+        </div>
+
+        <div class="card">
+          <div class="section-title">Forum activity</div>
+          <div id="forumActivity"></div>
+        </div>
+
+        <!-- Manage Users (Admin only) -->
+        <div class="card hidden" id="adminManageUsers">
+          <div class="section-title">Manage Users</div>
+          <div class="section-sub">Admin can view, edit, or remove student accounts.</div>
+          <div id="userList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    © JHCSC‑CMSE LAKEWOOD STUDENT ACADEMIC HUB - developer Clive Xenus Barbon • Built for student empowerment and collaboration
+  </footer>
+
+  <!-- Auth overlay (login/register) -->
+  <div class="overlay" id="authOverlay" aria-hidden="true">
+    <div class="panel" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <h3 id="authTitle">Login</h3>
+      <div id="loginForm">
+        <div class="field">
+          <label for="loginEmail">Campus email</label>
+          <input id="loginEmail" type="email" placeholder="student@jhcsclakewood.edu.ph" autocomplete="email" />
+        </div>
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" type="password" placeholder="***************" autocomplete="current-password" />
+        </div>
+        <div class="actions">
+          <button class="btn" id="loginBtn">Login</button>
+          <button class="btn secondary" id="closeAuthBtn">Close</button>
+        </div>
+        <div class="muted" style="margin-top:10px; font-size:13px">
+          No account yet? <a href="#" class="link" id="showRegister">Create one</a>
+        </div>
+      </div>
+
+      <div id="registerForm" class="hidden">
+        <div class="field"><label for="regName">Full name</label><input id="regName" placeholder="Juan Dela Cruz" /></div>
+        <div class="field"><label for="regProgram">Program</label>
+          <select id="regProgram"><option>Education</option><option>IT</option><option>Criminology</option><option>Agriculture</option><option>Others</option></select>
+        </div>
+        <div class="field"><label for="regYear">Year</label>
+          <select id="regYear"><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option></select>
+        </div>
+        <div class="field"><label for="regEmail">Campus email</label><input id="regEmail" type="email" placeholder="student@jhcsclakewood.edu.ph" /></div>
+        <div class="field"><label for="regPassword">Password</label><input id="regPassword" type="password" placeholder="***************" /></div>
+        <div class="actions">
+          <button class="btn" id="registerBtn">Create account</button>
+          <button class="btn secondary" id="backToLoginBtn">Back to login</button>
+        </div>
+        <div class="muted" style="margin-top:6px">By creating an account, you can upload resources, start threads, and book tutoring.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal overlay (preview, forms) -->
+  <div class="modal-overlay" id="modalOverlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div class="modal-title" id="modalTitle">Modal</div>
+        <button class="modal-close" id="modalCloseBtn">Close</button>
+      </div>
+      <div id="modalBody"></div>
+      <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap" id="modalActions"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
